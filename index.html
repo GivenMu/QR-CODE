@@ -1,246 +1,333 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Luxury Lounge — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --gold:#c9a84c;--gold-light:#e8d080;--gold-dim:#7a6228;
-  --bg:#08080d;--bg2:#0e0e16;--bg3:#161620;--bg4:#1f1f2e;--bg5:#28283a;
-  --text:#ede8df;--text2:#9a9388;--text3:#504c46;
-  --red:#d95f5f;--green:#5aac82;
-  --card-border:rgba(255,255,255,.06);
+  --gold:#c9a84c;--gold-light:#e8d080;--gold-dim:#7a6228;--gold-faint:rgba(201,168,76,.08);
+  --bg:#06060b;--bg2:#0c0c14;--bg3:#121219;--bg4:#1a1a26;--bg5:#222230;
+  --text:#eee9e0;--text2:#8a8378;--text3:#42403c;
+  --card-border:rgba(255,255,255,.055);
+  --radius-card:20px;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 
-/* WAITER BAR */
-.waiter-bar{position:fixed;top:0;left:0;right:0;z-index:150;transform:translateY(-100%);transition:.3s;background:rgba(8,8,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bg4);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
-.waiter-bar.show{transform:translateY(0)}
-.waiter-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-light)}
-.waiter-chip{padding:6px 14px;border-radius:20px;border:1px solid var(--bg5);background:var(--bg3);color:var(--text2);font-family:'Jost',sans-serif;font-size:.75rem;cursor:pointer;transition:.2s}
-.waiter-chip:hover{border-color:var(--gold-dim);color:var(--gold)}
-
-/* HERO */
-.hero{position:relative;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 100% 70% at 50% 50%,#1e1508 0%,#08080d 75%)}
-.hero-grid{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);background-size:48px 48px}
-.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 100%,#08080d 0%,transparent 70%)}
-.hero-orb{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:320px;height:200px;background:radial-gradient(ellipse,rgba(201,168,76,.12) 0%,transparent 65%);animation:pulse 4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
-.hero-tag{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:12px;position:relative;z-index:1}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;letter-spacing:.08em;color:var(--gold-light);text-transform:uppercase;position:relative;z-index:1;line-height:1}
-.hero-rule{display:flex;align-items:center;gap:14px;margin:12px 0;position:relative;z-index:1}
-.hero-rule-line{flex:1;height:1px;width:50px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5))}
+/* ─── HERO ─────────────────────────────────────────── */
+.hero{
+  position:relative;height:340px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;padding:0 20px;
+}
+@media(max-width:400px){.hero{height:300px}}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 50% 60%,#1c1308 0%,#06060b 70%)}
+.hero-grid{
+  position:absolute;inset:0;opacity:.06;
+  background-image:linear-gradient(var(--gold) 1px,transparent 1px),linear-gradient(90deg,var(--gold) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 105%,#06060b 0%,transparent 65%)}
+.hero-orb{
+  position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
+  width:340px;height:220px;
+  background:radial-gradient(ellipse,rgba(201,168,76,.14) 0%,transparent 68%);
+  animation:orb 5s ease-in-out infinite;
+}
+@keyframes orb{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+.hero-content{position:relative;z-index:1;text-align:center;animation:fadeup .9s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-tag{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:14px}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(2.4rem,10vw,3.2rem);letter-spacing:.1em;
+  color:var(--gold-light);text-transform:uppercase;line-height:1;
+}
+.hero-rule{display:flex;align-items:center;gap:14px;margin:14px auto;width:200px}
+.hero-rule-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5))}
 .hero-rule-line:last-child{background:linear-gradient(270deg,transparent,rgba(201,168,76,.5))}
-.hero-rule-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
-.hero p{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text2);position:relative;z-index:1}
-.hero-table-num{position:absolute;top:16px;right:16px;z-index:2;border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:6px 12px;font-size:.72rem;letter-spacing:.1em;color:var(--gold-dim);text-transform:uppercase}
-.hero-table-num strong{color:var(--gold);font-weight:500}
+.hero-rule-diamond{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.hero-sub{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--text2)}
 
-/* TOOLBAR */
-.toolbar{padding:14px 16px 0;display:flex;gap:10px;align-items:center}
+/* ─── STICKY TOOLBAR ────────────────────────────────── */
+.sticky-shell{position:sticky;top:0;z-index:100;background:rgba(6,6,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bg4)}
+.toolbar{padding:12px 14px 0;display:flex;gap:8px;align-items:center}
 .search-wrap{flex:1;position:relative}
-.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px;pointer-events:none}
-#search{width:100%;padding:10px 13px 10px 36px;background:var(--bg3);border:1px solid var(--bg5);border-radius:10px;color:var(--text);font-family:'Jost',sans-serif;font-size:.87rem;outline:none;transition:.2s}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+#search{
+  width:100%;padding:11px 13px 11px 38px;
+  background:var(--bg4);border:1px solid var(--bg5);border-radius:12px;
+  color:var(--text);font-family:'Jost',sans-serif;font-size:.9rem;
+  outline:none;transition:.2s;-webkit-appearance:none;
+}
 #search::placeholder{color:var(--text3)}
-#search:focus{border-color:var(--gold-dim);background:var(--bg4)}
-.filter-btn{padding:10px 14px;background:var(--bg3);border:1px solid var(--bg5);border-radius:10px;color:var(--text2);font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.2s}
-.filter-btn:hover,.filter-btn.active{border-color:var(--gold-dim);color:var(--gold)}
+#search:focus{border-color:var(--gold-dim);background:var(--bg5)}
+.filter-btn{
+  padding:11px 14px;background:var(--bg4);border:1px solid var(--bg5);
+  border-radius:12px;color:var(--text2);font-family:'Jost',sans-serif;
+  font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.filter-btn.active{border-color:var(--gold-dim);color:var(--gold);background:rgba(201,168,76,.08)}
 
-/* SORT PILLS */
-.sort-row{display:flex;gap:6px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
+/* ─── SORT PILLS ────────────────────────────────────── */
+.sort-row{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto;scrollbar-width:none}
 .sort-row::-webkit-scrollbar{display:none}
-.sort-pill{flex-shrink:0;padding:5px 13px;border-radius:20px;border:1px solid var(--bg5);background:transparent;color:var(--text3);font-family:'Jost',sans-serif;font-size:.75rem;cursor:pointer;transition:.2s}
-.sort-pill.active{background:rgba(201,168,76,.12);border-color:var(--gold-dim);color:var(--gold)}
 .sort-row.hidden{display:none}
+.sort-pill{
+  flex-shrink:0;padding:6px 14px;border-radius:20px;
+  border:1px solid var(--bg5);background:transparent;
+  color:var(--text3);font-family:'Jost',sans-serif;font-size:.76rem;cursor:pointer;transition:.2s;
+}
+.sort-pill.active{background:rgba(201,168,76,.12);border-color:var(--gold-dim);color:var(--gold)}
 
-/* CAT NAV */
-.cat-nav{display:flex;gap:0;padding:14px 16px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--bg4)}
+/* ─── CAT NAV ───────────────────────────────────────── */
+.cat-nav{
+  display:flex;gap:0;padding:0 14px;overflow-x:auto;
+  scrollbar-width:none;border-bottom:1px solid var(--bg4);
+}
 .cat-nav::-webkit-scrollbar{display:none}
-.cat-btn{flex-shrink:0;padding:8px 18px 12px;border:none;background:transparent;color:var(--text3);font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.06em;cursor:pointer;transition:.2s;position:relative;white-space:nowrap}
+.cat-btn{
+  flex-shrink:0;padding:10px 16px 13px;border:none;background:transparent;
+  color:var(--text3);font-family:'Jost',sans-serif;font-size:.83rem;
+  letter-spacing:.06em;cursor:pointer;transition:.2s;position:relative;white-space:nowrap;
+}
 .cat-btn.active{color:var(--gold)}
-.cat-btn.active::after{content:'';position:absolute;bottom:0;left:18px;right:18px;height:2px;background:var(--gold);border-radius:1px 1px 0 0}
-.cat-count{font-size:.68rem;background:var(--bg4);border-radius:10px;padding:1px 6px;margin-left:4px;color:var(--text3)}
+.cat-btn.active::after{
+  content:'';position:absolute;bottom:0;left:16px;right:16px;
+  height:2px;background:var(--gold);border-radius:1px 1px 0 0;
+}
+.cat-count{
+  font-size:.65rem;background:var(--bg4);border-radius:10px;
+  padding:1px 6px;margin-left:4px;color:var(--text3);
+}
 .cat-btn.active .cat-count{background:rgba(201,168,76,.15);color:var(--gold)}
 
-/* SECTION HEAD */
-.section-head{display:flex;align-items:center;gap:12px;padding:20px 16px 10px;color:var(--text3);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
-.section-head-icon{color:var(--gold);font-size:.9rem}
+/* ─── SECTION HEAD ──────────────────────────────────── */
+.section-head{
+  display:flex;align-items:center;gap:10px;
+  padding:24px 16px 12px;color:var(--text3);
+  font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;
+}
+.section-head-icon{color:var(--gold);font-size:.95rem}
 .section-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bg4),transparent)}
 
-/* MENU GRID */
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+/* ─── MENU GRID ─────────────────────────────────────── */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+@media(max-width:360px){.menu-grid{grid-template-columns:1fr;gap:10px}}
 
-/* CARD — view only, no pointer interaction beyond fav */
-.card{background:var(--bg2);border-radius:18px;overflow:hidden;border:1px solid var(--card-border);transition:transform .22s,border-color .22s;position:relative;display:flex;flex-direction:column}
-.card:hover{border-color:rgba(201,168,76,.18);transform:translateY(-2px)}
+/* ─── CARD ──────────────────────────────────────────── */
+.card{
+  background:var(--bg2);border-radius:var(--radius-card);
+  overflow:hidden;border:1px solid var(--card-border);
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;display:flex;flex-direction:column;
+}
+.card:active{transform:scale(.98)}
+@media(hover:hover){
+  .card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+}
 .card.featured{grid-column:span 2}
+
+/* ─── CARD IMAGE ────────────────────────────────────── */
 .card-img{position:relative;overflow:hidden;flex-shrink:0}
-.card img{width:100%;height:128px;object-fit:cover;display:block;transition:transform .4s}
-.card.featured img{height:185px}
-.card:hover img{transform:scale(1.06)}
-.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,13,.7) 0%,transparent 50%);pointer-events:none}
-.card-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap}
-.badge{padding:3px 9px;border-radius:20px;font-size:.62rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
-.badge-special{background:var(--gold);color:#08080d}
+.card-img-inner{
+  width:100%;height:0;padding-bottom:66%;/* 3:2 ratio */
+  position:relative;overflow:hidden;
+}
+.card.featured .card-img-inner{padding-bottom:48%}
+.card-img-inner img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;
+  transition:transform .5s ease;
+}
+@media(hover:hover){.card:hover .card-img-inner img{transform:scale(1.07)}}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,11,.75) 0%,transparent 55%);pointer-events:none}
+.card-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:2}
+.badge{padding:3px 9px;border-radius:20px;font-size:.6rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.badge-special{background:var(--gold);color:#06060b}
 .badge-popular{background:rgba(217,95,95,.85);color:#fff}
 .badge-new{background:rgba(90,172,130,.85);color:#fff}
-.badge-vegan{background:rgba(90,172,130,.2);color:#5aac82;border:1px solid rgba(90,172,130,.3)}
+.badge-vegan{background:rgba(90,172,130,.18);color:#5aac82;border:1px solid rgba(90,172,130,.3)}
 .badge-spicy{background:rgba(217,95,95,.15);color:#d95f5f;border:1px solid rgba(217,95,95,.25)}
-.card-fav{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(8,8,13,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;transition:.2s;z-index:2}
-.card-fav:hover,.card-fav.active{background:rgba(217,95,95,.2);border-color:rgba(217,95,95,.4)}
-.card-fav.active{color:#e87979}
-.card-body{padding:10px 12px 14px;flex:1;display:flex;flex-direction:column}
-.card-meta{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.card-time{font-size:.68rem;color:var(--text3)}
-.card-cal{font-size:.68rem;color:var(--text3)}
-.card-dot{color:var(--bg5);font-size:.5rem}
+.card-fav{
+  position:absolute;top:10px;right:10px;width:30px;height:30px;
+  border-radius:50%;border:1px solid rgba(255,255,255,.14);
+  background:rgba(6,6,11,.55);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;transition:.2s;z-index:2;
+  backdrop-filter:blur(4px);
+}
+.card-fav.active{background:rgba(217,95,95,.25);border-color:rgba(217,95,95,.5);color:#e87979}
+
+/* ─── CARD BODY ─────────────────────────────────────── */
+.card-body{padding:11px 13px 14px;flex:1;display:flex;flex-direction:column}
+.card-meta{display:flex;align-items:center;gap:5px;margin-bottom:5px;flex-wrap:wrap}
+.card-time{font-size:.66rem;color:var(--text3)}
+.card-cal{font-size:.66rem;color:var(--text3)}
+.card-dot{color:var(--bg5);font-size:.45rem}
 .card-rating{display:flex;align-items:center;gap:3px;font-size:.68rem;color:var(--gold);margin-left:auto}
-.card-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);line-height:1.25;margin-bottom:3px}
-.card.featured .card-name{font-size:1.15rem}
-.card-desc{font-size:.72rem;color:var(--text3);line-height:1.45;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
-.allergen-row{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
-.allergen{font-size:.6rem;padding:2px 6px;border-radius:4px;background:var(--bg4);color:var(--text3);border:1px solid var(--bg5)}
-.card-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:2px;border-top:1px solid var(--bg4)}
-.card-price{font-size:1rem;font-weight:500;color:var(--gold);font-family:'Cormorant Garamond',serif}
-.card-price sub{font-size:.58rem;color:var(--text3);font-family:'Jost',sans-serif;font-weight:400;margin-left:1px}
-.card-waiter{font-size:.68rem;color:var(--text3);letter-spacing:.04em}
+.card-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+  font-weight:600;color:var(--text);line-height:1.2;margin-bottom:4px;
+}
+.card.featured .card-name{font-size:1.2rem}
+.card-desc{
+  font-size:.73rem;color:var(--text2);line-height:1.5;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;margin-bottom:9px;
+}
+.card.featured .card-desc{-webkit-line-clamp:3}
+.allergen-row{display:flex;gap:4px;margin-bottom:9px;flex-wrap:wrap}
+.allergen{font-size:.58rem;padding:2px 6px;border-radius:4px;background:var(--bg4);color:var(--text3);border:1px solid var(--bg5)}
+.card-price-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:9px;border-top:1px solid var(--bg4);
+}
+.card-price{font-size:1.1rem;font-weight:500;color:var(--gold);font-family:'Cormorant Garamond',serif}
+.card-price sub{font-size:.56rem;color:var(--text3);font-family:'Jost',sans-serif;font-weight:400;margin-left:2px}
 
-/* EMPTY */
+/* ─── EMPTY / SPACER ────────────────────────────────── */
 .empty{grid-column:span 2;text-align:center;padding:60px 20px;color:var(--text3)}
-.empty-icon{font-size:2.2rem;margin-bottom:10px;opacity:.3}
+.empty-icon{font-size:2.4rem;margin-bottom:12px;opacity:.25}
+.menu-spacer{height:calc(48px + var(--safe-bottom))}
 
-/* SPACER */
-.menu-spacer{height:40px}
+/* ─── EXPANDED MENU ITEMS ───────────────────────────── */
+/* cocktails & mocktails extra */
+/* (baked in to MENU array below) */
 
-/* WAITER CTA FOOTER */
-.waiter-footer{margin:0 12px 32px;padding:20px;border-radius:18px;border:1px solid rgba(201,168,76,.18);background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(201,168,76,.02));text-align:center}
-.waiter-footer p{font-size:.78rem;color:var(--text2);margin-bottom:12px;line-height:1.6}
-.waiter-footer strong{color:var(--gold-light);font-weight:500}
-.waiter-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:24px;border:1px solid var(--gold-dim);background:transparent;color:var(--gold);font-family:'Jost',sans-serif;font-size:.83rem;cursor:pointer;transition:.2s;letter-spacing:.06em}
-.waiter-cta:hover{background:rgba(201,168,76,.1)}
-
-/* WAITER MODAL */
-.wmodal{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:.25s}
-.wmodal.open{opacity:1;pointer-events:all}
-.wmodal-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
-.wmodal-box{position:relative;background:var(--bg2);border-radius:24px 24px 0 0;padding:24px;width:100%;border:1px solid var(--bg4);border-bottom:none;z-index:1;transform:translateY(20px);transition:.3s}
-.wmodal.open .wmodal-box{transform:translateY(0)}
-.wmodal-handle{width:36px;height:4px;background:var(--bg5);border-radius:2px;margin:0 auto 20px}
-.wmodal-box h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:4px}
-.wmodal-box p{font-size:.82rem;color:var(--text2);margin-bottom:18px;line-height:1.5}
-.wmodal-opt{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.wopt{padding:13px 16px;border-radius:12px;border:1px solid var(--bg5);background:var(--bg3);color:var(--text);font-family:'Jost',sans-serif;font-size:.85rem;cursor:pointer;text-align:left;transition:.2s;display:flex;align-items:center;gap:12px}
-.wopt:hover{border-color:var(--gold-dim);color:var(--gold)}
-.wopt-icon{font-size:1.1rem;width:22px;text-align:center;flex-shrink:0}
-.wmodal-close{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bg5);background:transparent;color:var(--text3);font-family:'Jost',sans-serif;font-size:.83rem;cursor:pointer;transition:.2s}
-.wmodal-close:hover{color:var(--text2)}
-
-/* TOAST */
-.toast{position:fixed;top:16px;right:12px;left:12px;padding:11px 16px;background:var(--bg3);border:1px solid rgba(201,168,76,.25);border-radius:12px;font-size:.83rem;color:var(--text);z-index:400;transform:translateY(-70px);opacity:0;transition:.3s;display:flex;align-items:center;gap:10px}
-.toast.show{transform:translateY(0);opacity:1}
+/* ─── TOAST ─────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:calc(20px + var(--safe-bottom));left:50%;
+  transform:translateX(-50%) translateY(20px);
+  padding:11px 20px;background:var(--bg4);
+  border:1px solid rgba(201,168,76,.3);border-radius:30px;
+  font-size:.82rem;color:var(--text);z-index:500;
+  opacity:0;transition:.3s;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast-icon{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
 </style>
+</head>
+<body>
 
-<div class="waiter-bar" id="waiterBar">
-  <span class="waiter-title">Luxury Lounge</span>
-  <button class="waiter-chip" onclick="openWaiter()">&#128075; Call Waiter</button>
-</div>
-
+<!-- HERO -->
 <div class="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-vignette"></div>
   <div class="hero-orb"></div>
-  <div class="hero-table-num">Table <strong id="tableNum">12</strong></div>
-  <div class="hero-tag">&#10022; Est. 2024 &nbsp; Johannesburg &nbsp; &#10022;</div>
-  <h1>Luxury Lounge</h1>
-  <div class="hero-rule">
-    <div class="hero-rule-line"></div>
-    <div class="hero-rule-diamond"></div>
-    <div class="hero-rule-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Est. 2024 &nbsp; Johannesburg &nbsp; ✦</div>
+    <h1>Luxury Lounge</h1>
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-diamond"></div>
+      <div class="hero-rule-line"></div>
+    </div>
+    <div class="hero-sub">Fine Dining &nbsp;·&nbsp; Craft Cocktails &nbsp;·&nbsp; Live Jazz</div>
   </div>
-  <p>Fine Dining &nbsp;&middot;&nbsp; Craft Cocktails &nbsp;&middot;&nbsp; Live Jazz</p>
 </div>
 
-<div class="toolbar">
-  <div class="search-wrap">
-    <span class="search-icon">&#9906;</span>
-    <input type="text" id="search" placeholder="Search dishes, ingredients...">
+<!-- STICKY SEARCH + FILTER + CATS -->
+<div class="sticky-shell">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search dishes, ingredients…" autocomplete="off">
+    </div>
+    <button class="filter-btn" id="filterToggle" onclick="toggleFilter()">⊞ Filter</button>
   </div>
-  <button class="filter-btn" id="filterToggle" onclick="toggleFilter()">&#9638; Filter</button>
+  <div class="sort-row hidden" id="sortRow">
+    <button class="sort-pill active" onclick="setSort(this,'default')">Default</button>
+    <button class="sort-pill" onclick="setSort(this,'price-asc')">Price ↑</button>
+    <button class="sort-pill" onclick="setSort(this,'price-desc')">Price ↓</button>
+    <button class="sort-pill" onclick="setSort(this,'popular')">Popular</button>
+    <button class="sort-pill" onclick="setSort(this,'vegan')">Vegan</button>
+    <button class="sort-pill" onclick="setSort(this,'spicy')">Spicy</button>
+    <button class="sort-pill" onclick="setSort(this,'fav')">❤ Saved</button>
+  </div>
+  <div class="cat-nav" id="catNav"></div>
 </div>
 
-<div class="sort-row hidden" id="sortRow">
-  <button class="sort-pill active" onclick="setSort(this,'default')">Default</button>
-  <button class="sort-pill" onclick="setSort(this,'price-asc')">Price &#8593;</button>
-  <button class="sort-pill" onclick="setSort(this,'price-desc')">Price &#8595;</button>
-  <button class="sort-pill" onclick="setSort(this,'popular')">Popular</button>
-  <button class="sort-pill" onclick="setSort(this,'vegan')">Vegan</button>
-  <button class="sort-pill" onclick="setSort(this,'spicy')">Spicy</button>
-</div>
-
-<div class="cat-nav" id="catNav"></div>
 <div id="menuRoot"></div>
 <div class="menu-spacer"></div>
-
-<div class="waiter-footer">
-  <p>See something you like? <strong>Ask your waiter to place your order</strong> — they'll be happy to help.</p>
-  <button class="waiter-cta" onclick="openWaiter()">&#128075; &nbsp; Call Waiter</button>
-</div>
 
 <div class="toast" id="toast">
   <div class="toast-icon"></div>
   <span id="toastMsg"></span>
 </div>
 
-<div class="wmodal" id="wmodal">
-  <div class="wmodal-bg" onclick="closeWaiter()"></div>
-  <div class="wmodal-box">
-    <div class="wmodal-handle"></div>
-    <h3>Call Waiter</h3>
-    <p>How can we help you at Table <strong id="wmodalTable">12</strong>?</p>
-    <div class="wmodal-opt">
-      <button class="wopt" onclick="waiterReq('Ready to order')"><span class="wopt-icon">&#127869;</span>Ready to order</button>
-      <button class="wopt" onclick="waiterReq('Water / Drinks refill')"><span class="wopt-icon">&#128167;</span>Water / Drinks refill</button>
-      <button class="wopt" onclick="waiterReq('Extra cutlery or napkins')"><span class="wopt-icon">&#127860;</span>Extra cutlery or napkins</button>
-      <button class="wopt" onclick="waiterReq('Allergies / Dietary info')"><span class="wopt-icon">&#9888;</span>Allergies / Dietary info</button>
-      <button class="wopt" onclick="waiterReq('Request the bill')"><span class="wopt-icon">&#129534;</span>Request the bill</button>
-      <button class="wopt" onclick="waiterReq('Something else')"><span class="wopt-icon">&#128172;</span>Something else...</button>
-    </div>
-    <button class="wmodal-close" onclick="closeWaiter()">Dismiss</button>
-  </div>
-</div>
-
 <script>
-const TABLE=12;
-document.getElementById("tableNum").textContent=TABLE;
-document.getElementById("wmodalTable").textContent=TABLE;
-
 const MENU=[
-  {id:1,name:"Wagyu Beef Burger",desc:"200g wagyu patty, truffle aioli, aged cheddar, brioche bun",price:145,cat:"food",badge:"popular",tags:["spicy"],allergens:["gluten","dairy"],time:"18 min",cal:"780",rating:"4.9",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"},
-  {id:2,name:"Neapolitan Pizza",desc:"San Marzano tomato, buffalo mozzarella, fresh basil, EVOO",price:120,cat:"food",badge:"",tags:["vegan"],allergens:["gluten","dairy"],time:"22 min",cal:"620",rating:"4.7",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80"},
-  {id:3,name:"Crispy Wings",desc:"Smoked paprika rub, honey sriracha glaze, blue cheese dip",price:95,cat:"food",badge:"new",tags:["spicy"],allergens:["dairy"],time:"20 min",cal:"540",rating:"4.8",img:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80"},
-  {id:4,name:"Truffle Pasta",desc:"Handmade pappardelle, black truffle, parmesan, brown butter",price:165,cat:"food",badge:"special",tags:[],allergens:["gluten","dairy","eggs"],time:"25 min",cal:"820",rating:"5.0",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80"},
-  {id:5,name:"Tuna Tartare",desc:"Yellowfin tuna, avocado, sesame oil, ponzu, wonton crisps",price:135,cat:"food",badge:"",tags:[],allergens:["fish","gluten","sesame"],time:"12 min",cal:"310",rating:"4.6",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80"},
-  {id:6,name:"Classic Mojito",desc:"Bacardi white rum, fresh lime, mint, sugar syrup, soda",price:65,cat:"drinks",badge:"popular",tags:[],allergens:[],time:"5 min",cal:"180",rating:"4.8",img:"https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80"},
-  {id:7,name:"Long Island Iced Tea",desc:"Vodka, gin, rum, tequila, triple sec, lemon, cola",price:85,cat:"drinks",badge:"",tags:[],allergens:[],time:"5 min",cal:"220",rating:"4.5",img:"https://images.unsplash.com/photo-1609345265499-2133bbeb6ce5?w=400&q=80"},
-  {id:8,name:"Old Fashioned",desc:"Woodford Reserve bourbon, Angostura bitters, demerara, orange zest",price:95,cat:"drinks",badge:"special",tags:[],allergens:[],time:"4 min",cal:"160",rating:"4.9",img:"https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&q=80"},
-  {id:9,name:"Espresso Martini",desc:"Absolut vodka, Kahlúa, fresh espresso, coffee foam",price:90,cat:"drinks",badge:"new",tags:[],allergens:[],time:"6 min",cal:"195",rating:"4.9",img:"https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=80"},
-  {id:10,name:"Surf & Turf Platter",desc:"250g sirloin + lobster tail, truffle fries, béarnaise sauce",price:380,cat:"specials",badge:"special",tags:[],allergens:["dairy","shellfish"],feat:true,time:"35 min",cal:"1200",rating:"5.0",img:"https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400&q=80"},
-  {id:11,name:"Chef's Degustation",desc:"7-course tasting menu, paired wines, amuse-bouche included",price:650,cat:"specials",badge:"special",tags:[],allergens:["gluten","dairy","eggs","shellfish"],feat:true,time:"90 min",cal:"1800",rating:"5.0",img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80"},
-  {id:12,name:"Charcuterie Board",desc:"Imported meats, artisan cheeses, pickles, honeycomb, crostini",price:180,cat:"specials",badge:"popular",tags:[],allergens:["gluten","dairy"],time:"10 min",cal:"680",rating:"4.8",img:"https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80"}
-];
-const CATS=[{id:"all",label:"All"},{id:"food",label:"Kitchen"},{id:"drinks",label:"Bar"},{id:"specials",label:"Specials"}];
+  // ── STARTERS ──
+  {id:1,name:"Burrata & Heirloom Tomato",desc:"Creamy burrata, roasted heirloom tomatoes, basil oil, flaked sea salt, grilled sourdough",price:110,cat:"starters",badge:"new",tags:["vegan"],allergens:["dairy","gluten"],time:"10 min",cal:"380",rating:"4.8",img:"https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?w=600&q=80"},
+  {id:2,name:"Tuna Tartare",desc:"Yellowfin tuna, avocado, sesame oil, ponzu, wonton crisps",price:135,cat:"starters",badge:"",tags:[],allergens:["fish","gluten","sesame"],time:"12 min",cal:"310",rating:"4.6",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"},
+  {id:3,name:"Charcuterie Board",desc:"Imported cured meats, artisan cheeses, pickles, honeycomb, crostini",price:180,cat:"starters",badge:"popular",tags:[],allergens:["gluten","dairy"],time:"10 min",cal:"680",rating:"4.8",img:"https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80"},
+  {id:4,name:"Crispy Calamari",desc:"Lightly dusted calamari rings, lemon aioli, chilli flakes, micro herbs",price:95,cat:"starters",badge:"",tags:["spicy"],allergens:["gluten","fish","dairy"],time:"14 min",cal:"420",rating:"4.5",img:"https://images.unsplash.com/photo-1604909052743-94e838986d24?w=600&q=80"},
+  {id:5,name:"French Onion Soup",desc:"Slow-caramelised onions, rich beef consommé, gruyère crouton",price:85,cat:"starters",badge:"",tags:[],allergens:["gluten","dairy"],time:"12 min",cal:"350",rating:"4.7",img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80"},
 
-let favs=new Set();
-let activecat="all",searchq="",sortmode="default",showFilter=false;
+  // ── MAINS ──
+  {id:6,name:"Wagyu Beef Burger",desc:"200g wagyu patty, truffle aioli, aged cheddar, caramelised onion, brioche bun",price:145,cat:"mains",badge:"popular",tags:["spicy"],allergens:["gluten","dairy"],time:"18 min",cal:"780",rating:"4.9",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"},
+  {id:7,name:"Truffle Pappardelle",desc:"Handmade pappardelle, black truffle, parmesan, brown butter, fresh thyme",price:165,cat:"mains",badge:"special",tags:[],allergens:["gluten","dairy","eggs"],time:"25 min",cal:"820",rating:"5.0",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80"},
+  {id:8,name:"Neapolitan Pizza",desc:"San Marzano tomato, buffalo mozzarella, fresh basil, EVOO, wood-fired",price:120,cat:"mains",badge:"",tags:["vegan"],allergens:["gluten","dairy"],time:"22 min",cal:"620",rating:"4.7",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80"},
+  {id:9,name:"Pan-Seared Salmon",desc:"Atlantic salmon, saffron beurre blanc, asparagus, lemon caper butter",price:175,cat:"mains",badge:"",tags:[],allergens:["fish","dairy"],time:"22 min",cal:"560",rating:"4.8",img:"https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80"},
+  {id:10,name:"Crispy Wings",desc:"Smoked paprika rub, honey sriracha glaze, blue cheese dip, celery",price:95,cat:"mains",badge:"new",tags:["spicy"],allergens:["dairy"],time:"20 min",cal:"540",rating:"4.8",img:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600&q=80"},
+  {id:11,name:"Mushroom Risotto",desc:"Arborio rice, wild mushrooms, truffle oil, aged parmesan, white wine",price:140,cat:"mains",badge:"",tags:["vegan"],allergens:["dairy"],time:"28 min",cal:"610",rating:"4.6",img:"https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80"},
+
+  // ── SPECIALS ──
+  {id:12,name:"Surf & Turf Platter",desc:"250g sirloin + whole lobster tail, truffle fries, béarnaise sauce, grilled lemon",price:380,cat:"specials",badge:"special",tags:[],allergens:["dairy","shellfish"],feat:true,time:"35 min",cal:"1200",rating:"5.0",img:"https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=600&q=80"},
+  {id:13,name:"Chef's Degustation",desc:"7-course tasting menu with paired wines, amuse-bouche, petit fours included",price:650,cat:"specials",badge:"special",tags:[],allergens:["gluten","dairy","eggs","shellfish"],feat:true,time:"90 min",cal:"1800",rating:"5.0",img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"},
+  {id:14,name:"Tomahawk Steak",desc:"1.2kg dry-aged tomahawk, chimichurri, roasted garlic butter, truffle fries",price:480,cat:"specials",badge:"popular",tags:[],allergens:["dairy"],feat:false,time:"45 min",cal:"1500",rating:"4.9",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80"},
+
+  // ── COCKTAILS ──
+  {id:15,name:"Classic Mojito",desc:"Bacardi white rum, fresh lime, mint, sugar syrup, soda water",price:65,cat:"cocktails",badge:"popular",tags:[],allergens:[],time:"5 min",cal:"180",rating:"4.8",img:"https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80"},
+  {id:16,name:"Old Fashioned",desc:"Woodford Reserve bourbon, Angostura bitters, demerara sugar, orange zest",price:95,cat:"cocktails",badge:"special",tags:[],allergens:[],time:"4 min",cal:"160",rating:"4.9",img:"https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80"},
+  {id:17,name:"Espresso Martini",desc:"Absolut vodka, Kahlúa, fresh double espresso, vanilla, coffee foam",price:90,cat:"cocktails",badge:"new",tags:[],allergens:[],time:"6 min",cal:"195",rating:"4.9",img:"https://images.unsplash.com/photo-1536935338788-846bb9981813?w=600&q=80"},
+  {id:18,name:"Long Island Iced Tea",desc:"Vodka, gin, white rum, tequila, triple sec, fresh lemon, cola",price:85,cat:"cocktails",badge:"",tags:[],allergens:[],time:"5 min",cal:"220",rating:"4.5",img:"https://images.unsplash.com/photo-1609345265499-2133bbeb6ce5?w=600&q=80"},
+  {id:19,name:"Aperol Spritz",desc:"Aperol, Prosecco, soda water, fresh orange, rosemary sprig",price:75,cat:"cocktails",badge:"",tags:[],allergens:[],time:"4 min",cal:"145",rating:"4.6",img:"https://images.unsplash.com/photo-1527761939622-933c972bf2a4?w=600&q=80"},
+  {id:20,name:"Passion Fruit Daiquiri",desc:"White rum, fresh passion fruit, lime juice, sugar syrup, frozen blend",price:80,cat:"cocktails",badge:"popular",tags:[],allergens:[],time:"5 min",cal:"175",rating:"4.7",img:"https://images.unsplash.com/photo-1619604378122-43ada7af82fc?w=600&q=80"},
+
+  // ── MOCKTAILS ──
+  {id:21,name:"Virgin Mojito",desc:"Fresh lime, mint leaves, sugar syrup, soda water, cucumber",price:45,cat:"mocktails",badge:"",tags:["vegan"],allergens:[],time:"4 min",cal:"90",rating:"4.5",img:"https://images.unsplash.com/photo-1579684947550-22e945225d9a?w=600&q=80"},
+  {id:22,name:"Tropical Sunrise",desc:"Mango, passion fruit, pineapple juice, grenadine, soda, lime",price:50,cat:"mocktails",badge:"new",tags:["vegan"],allergens:[],time:"4 min",cal:"130",rating:"4.6",img:"https://images.unsplash.com/photo-1541056461776-cd8cee0418b2?w=600&q=80"},
+  {id:23,name:"Berry Smash",desc:"Mixed berries, lemon, basil, elderflower cordial, sparkling water",price:48,cat:"mocktails",badge:"popular",tags:["vegan"],allergens:[],time:"4 min",cal:"110",rating:"4.7",img:"https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80"},
+
+  // ── DESSERTS ──
+  {id:24,name:"Warm Chocolate Fondant",desc:"Belgian dark chocolate lava cake, Madagascar vanilla bean ice cream",price:85,cat:"desserts",badge:"popular",tags:[],allergens:["gluten","dairy","eggs"],time:"15 min",cal:"520",rating:"4.9",img:"https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=600&q=80"},
+  {id:25,name:"Crème Brûlée",desc:"Classic Tahitian vanilla custard, caramelised sugar top, fresh berry garnish",price:75,cat:"desserts",badge:"special",tags:[],allergens:["dairy","eggs"],time:"10 min",cal:"380",rating:"4.8",img:"https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=600&q=80"},
+  {id:26,name:"Tiramisu",desc:"Savoiardi, mascarpone, Kahlúa espresso soak, cocoa dusting",price:80,cat:"desserts",badge:"",tags:[],allergens:["gluten","dairy","eggs"],time:"10 min",cal:"420",rating:"4.7",img:"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80"},
+  {id:27,name:"Seasonal Sorbet",desc:"Chef's rotating selection — ask your waiter for today's flavours",price:55,cat:"desserts",badge:"new",tags:["vegan"],allergens:[],time:"5 min",cal:"180",rating:"4.6",img:"https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80"},
+];
+
+const CATS=[
+  {id:"all",label:"All"},
+  {id:"starters",label:"Starters"},
+  {id:"mains",label:"Mains"},
+  {id:"specials",label:"Specials"},
+  {id:"cocktails",label:"Cocktails"},
+  {id:"mocktails",label:"Mocktails"},
+  {id:"desserts",label:"Desserts"},
+];
+
+let favs=new Set(),activecat="all",searchq="",sortmode="default",showFilter=false;
 
 function getCatCount(id){return id==="all"?MENU.length:MENU.filter(i=>i.cat===id).length}
 
 function buildCatNav(){
   const nav=document.getElementById("catNav");
   nav.innerHTML=CATS.map(c=>`<button class="cat-btn${c.id===activecat?" active":""}" data-cat="${c.id}">${c.label}<span class="cat-count">${getCatCount(c.id)}</span></button>`).join("");
-  nav.querySelectorAll(".cat-btn").forEach(b=>b.addEventListener("click",()=>{activecat=b.dataset.cat;buildCatNav();renderMenu()}));
+  nav.querySelectorAll(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
+    activecat=b.dataset.cat;buildCatNav();renderMenu();
+    document.getElementById("menuRoot").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
 }
 
 function toggleFilter(){
@@ -259,10 +346,11 @@ function setSort(el,mode){
 function getFiltered(){
   let items=MENU.filter(i=>{
     const catOk=activecat==="all"||i.cat===activecat;
-    const q=searchq.toLowerCase();
-    const searchOk=!q||i.name.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)||i.allergens.join(" ").includes(q);
-    if(sortmode==="vegan")return catOk&&searchOk&&i.tags.includes("vegan");
-    if(sortmode==="spicy")return catOk&&searchOk&&i.tags.includes("spicy");
+    const q=searchq.toLowerCase().trim();
+    const searchOk=!q||i.name.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)||i.allergens.join(" ").includes(q)||(i.tags||[]).join(" ").includes(q);
+    if(sortmode==="vegan")return catOk&&searchOk&&(i.tags||[]).includes("vegan");
+    if(sortmode==="spicy")return catOk&&searchOk&&(i.tags||[]).includes("spicy");
+    if(sortmode==="fav")return catOk&&searchOk&&favs.has(i.id);
     return catOk&&searchOk;
   });
   if(sortmode==="price-asc")items=[...items].sort((a,b)=>a.price-b.price);
@@ -275,43 +363,45 @@ function renderMenu(){
   const items=getFiltered();
   const root=document.getElementById("menuRoot");
   if(!items.length){
-    root.innerHTML=`<div class="menu-grid"><div class="empty"><div class="empty-icon">&#127869;</div>No items match your search</div></div>`;
+    root.innerHTML=`<div class="menu-grid"><div class="empty"><div class="empty-icon">🍽</div>No items match your search</div></div>`;
     return;
   }
+  const catOrder=["starters","mains","specials","cocktails","mocktails","desserts"];
   const groups={};
   items.forEach(i=>{if(!groups[i.cat])groups[i.cat]=[];groups[i.cat].push(i)});
-  const catNames={food:"Kitchen",drinks:"Bar",specials:"Tonight's Specials"};
-  const catIcons={food:"&#127869;",drinks:"&#127864;",specials:"&#11088;"};
+  const catNames={starters:"Starters",mains:"Mains",specials:"Tonight's Specials",cocktails:"Cocktails",mocktails:"Mocktails",desserts:"Desserts"};
+  const catIcons={starters:"🥗",mains:"🍽",specials:"⭐",cocktails:"🍸",mocktails:"🥤",desserts:"🍮"};
   let html="";
-  Object.keys(groups).forEach(cat=>{
+  catOrder.filter(c=>groups[c]).forEach(cat=>{
     html+=`<div class="section-head"><span class="section-head-icon">${catIcons[cat]||""}</span>${catNames[cat]||cat}</div><div class="menu-grid">`;
     groups[cat].forEach(i=>{
       const isFav=favs.has(i.id);
       const badges=[];
       if(i.badge)badges.push(`<span class="badge badge-${i.badge}">${i.badge}</span>`);
-      if(i.tags.includes("vegan"))badges.push(`<span class="badge badge-vegan">Vegan</span>`);
-      if(i.tags.includes("spicy"))badges.push(`<span class="badge badge-spicy">&#128293;</span>`);
-      const allergenHTML=i.allergens.length?`<div class="allergen-row">${i.allergens.map(a=>`<span class="allergen">${a}</span>`).join("")}</div>`:"";
+      if((i.tags||[]).includes("vegan"))badges.push(`<span class="badge badge-vegan">Vegan</span>`);
+      if((i.tags||[]).includes("spicy"))badges.push(`<span class="badge badge-spicy">🌶</span>`);
+      const allergenHTML=i.allergens&&i.allergens.length?`<div class="allergen-row">${i.allergens.map(a=>`<span class="allergen">${a}</span>`).join("")}</div>`:"";
       html+=`<div class="card${i.feat?" featured":""}">
         <div class="card-img">
-          <img src="${i.img}" alt="${i.name}" loading="lazy">
+          <div class="card-img-inner">
+            <img src="${i.img}" alt="${i.name}" loading="lazy">
+          </div>
           <div class="card-overlay"></div>
           <div class="card-badges">${badges.join("")}</div>
-          <div class="card-fav${isFav?" active":""}" onclick="toggleFav(${i.id})">${isFav?"&#10084;":"&#9825;"}</div>
+          <div class="card-fav${isFav?" active":""}" onclick="toggleFav(${i.id})" aria-label="Favourite">${isFav?"❤":"♡"}</div>
         </div>
         <div class="card-body">
           <div class="card-meta">
-            <span class="card-time">&#9711; ${i.time}</span>
-            <span class="card-dot">&#9679;</span>
+            <span class="card-time">⏱ ${i.time}</span>
+            <span class="card-dot">·</span>
             <span class="card-cal">${i.cal} cal</span>
-            <span class="card-rating">&#9733; ${i.rating}</span>
+            <span class="card-rating">★ ${i.rating}</span>
           </div>
           <div class="card-name">${i.name}</div>
           <div class="card-desc">${i.desc}</div>
           ${allergenHTML}
           <div class="card-price-row">
             <span class="card-price">R${i.price}<sub>incl VAT</sub></span>
-            <span class="card-waiter">Ask waiter &#8250;</span>
           </div>
         </div>
       </div>`;
@@ -324,6 +414,7 @@ function renderMenu(){
 function toggleFav(id){
   favs.has(id)?favs.delete(id):favs.add(id);
   renderMenu();
+  showToast(favs.has(id)?"Saved to favourites":"Removed from favourites");
 }
 
 function showToast(msg){
@@ -331,17 +422,12 @@ function showToast(msg){
   document.getElementById("toastMsg").textContent=msg;
   const t=document.getElementById("toast");
   t.classList.add("show");
-  window._tt=setTimeout(()=>t.classList.remove("show"),2400);
+  window._tt=setTimeout(()=>t.classList.remove("show"),2000);
 }
 
-function openWaiter(){document.getElementById("wmodal").classList.add("open")}
-function closeWaiter(){document.getElementById("wmodal").classList.remove("open")}
-function waiterReq(msg){closeWaiter();showToast(`Waiter notified: ${msg}`)}
-
 document.getElementById("search").addEventListener("input",e=>{searchq=e.target.value;renderMenu()});
-document.addEventListener("scroll",()=>{
-  document.getElementById("waiterBar").classList.toggle("show",document.documentElement.scrollTop>220);
-});
 
 buildCatNav();renderMenu();
 </script>
+</body>
+</html>
